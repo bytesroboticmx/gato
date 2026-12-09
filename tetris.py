@@ -265,7 +265,7 @@ class Tetris:
             self.board.insert(0, [None for _ in range(COLS)])
 
         self.lines += len(completed)
-        self.score += LINE_SCORES[len(completed)] * self.level
+        self.score += LINE_SCORES[min(len(completed), 4)] * self.level
         self.level = 1 + self.lines // 10
 
     def hold_piece(self):
@@ -478,7 +478,7 @@ def handle_key(game, key, held, key_timers, now):
         return False
     if key == pygame.K_r:
         game.reset()
-    elif key == pygame.K_p:
+    elif key == pygame.K_p and not game.game_over:
         game.paused = not game.paused
     elif game.game_over or game.paused:
         return True

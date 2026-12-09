@@ -95,6 +95,8 @@ class SnakeGame:
         while self.elapsed_ms >= self.move_ms:
             self.elapsed_ms -= self.move_ms
             self.step()
+            if self.game_over:
+                break
 
     def step(self):
         """Mueve la serpiente una casilla en la direccion actual."""
@@ -103,7 +105,8 @@ class SnakeGame:
         dx, dy = self.direction
         new_head = (head_x + dx, head_y + dy)
 
-        if self.hits_wall(new_head) or new_head in self.snake:
+        # La cola se mueve en este mismo paso, asi que su casilla queda libre.
+        if self.hits_wall(new_head) or new_head in self.snake[:-1]:
             self.game_over = True
             return
 

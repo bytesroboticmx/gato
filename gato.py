@@ -8,9 +8,6 @@ import sys
 
 import pygame
 
-# Inicialización de Pygame
-pygame.init()
-
 # Constantes para el tamaño de la pantalla
 WIDTH, HEIGHT = 600, 600
 FPS = 60
@@ -36,9 +33,8 @@ HUMAN_WINS = "human_wins"
 AI_WINS = "ai_wins"
 DRAW = "draw"
 
-# Pantalla
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Juego del gato by Profe Aldo")
+# Pantalla (se crea en main para no abrir una ventana al importar el modulo)
+screen = None
 
 # Tablero (3x3): 0 = vacío, 1 = jugador, 2 = IA
 board = [[0 for _ in range(BOARD_COLS)] for _ in range(BOARD_ROWS)]
@@ -228,7 +224,10 @@ def reset_game():
 
 def main():
     """Bucle principal: eventos, turnos, dibujado y reinicio."""
-    global board, player_turn, game_state, ai_turn_start
+    global board, player_turn, game_state, ai_turn_start, screen
+    pygame.init()
+    screen = pygame.display.set_mode((WIDTH, HEIGHT))
+    pygame.display.set_caption("Juego del gato by Profe Aldo")
     clock = pygame.time.Clock()
     reset_game()
     running = True

@@ -125,6 +125,7 @@ class FlappyGame:
 
             if bird.colliderect(top_rect) or bird.colliderect(bottom_rect):
                 self.trigger_game_over()
+                break
 
             if not pipe["passed"] and pipe["x"] + PIPE_W < BIRD_X:
                 pipe["passed"] = True

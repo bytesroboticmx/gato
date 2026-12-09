@@ -10,6 +10,12 @@ Implementación del clásico juego del gato (tic-tac-toe) en Python con Pygame. 
 ## Instalación
 
 ```bash
+python3 -m pip install -r requirements.txt
+```
+
+También puedes instalar Pygame directamente:
+
+```bash
 python3 -m pip install pygame
 ```
 
@@ -152,8 +158,10 @@ python3 flappy.py
 | `space_invaders.py` | Space Invaders 2D con estética retro 8-bit |
 | `asteroids.py` | Asteroids 2D con estética retro 8-bit |
 | `flappy.py` | Flappy Bird 2D con estética retro 8-bit |
-| `gato_UML_clases` | Diagrama de clases (Mermaid/SVG) |
-| `diagrama_secuencia.svg` | Diagrama de secuencia (Mermaid/SVG) |
+| `gato_UML_clases` | Diagrama de clases del diseño original (SVG) |
+| `diagrama_secuencia.svg` | Diagrama de secuencia del flujo de juego (SVG) |
+| `requirements.txt` | Dependencias del proyecto |
+| `.gitignore` | Archivos excluidos de Git |
 | `LICENSE` | Licencia MIT |
 
 ## Datos
